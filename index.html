@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INITIAL Dink</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="watermark">INITIAL DINK</div>
+<div class="creator">Created by Jesse Quiroz</div>
+
+<header>
+  <div class="logo-text"><span class="logo-initial">INITIAL </span><span class="logo-d">D</span><span class="logo-ink">INK</span></div>
+  <div style="display:flex;align-items:center">
+    <div class="hstats">
+      <div class="hstat"><span class="hstat-val" id="hs-playing">0</span><div class="hstat-lbl">Playing</div></div>
+      <div class="hstat"><span class="hstat-val" id="hs-waiting">0</span><div class="hstat-lbl">Waiting</div></div>
+      <div class="hstat"><span class="hstat-val" id="hs-matches">0</span><div class="hstat-lbl">Matches</div></div>
+    </div>
+    <button id="theme-toggle-btn" class="theme-toggle-btn">&#127769; Dark Mode</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" id="nav-courts">Courts</button>
+  <button class="nav-btn" id="nav-queue">Queue</button>
+  <button class="nav-btn" id="nav-history">History</button>
+  <button class="nav-btn" id="nav-players">Players</button>
+  <button class="nav-btn" id="nav-leaderboard">Leaders</button>
+  <button class="nav-btn" id="nav-analytics">Analytics</button>
+  <button class="nav-btn" id="nav-session">Session</button>
+  <button class="nav-btn" id="nav-admin">Admin</button>
+  <button class="nav-btn" id="nav-tv" style="color:var(--blue)">TV</button>
+</nav>
+
+<!-- COURTS PAGE -->
+<div class="page active" id="page-courts">
+  <div class="grid-4" style="margin-bottom:14px">
+    <div class="stat-card"><div class="stat-val" id="st-players">0</div><div class="stat-lbl">Players</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-matches">0</div><div class="stat-lbl">Matches</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-active">0</div><div class="stat-lbl">Active</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-queued">0</div><div class="stat-lbl">Queued</div></div>
+  </div>
+
+  <!-- COURT FILL ASSISTANT -->
+  <div class="card" id="fill-assistant-card" style="display:none;border-color:var(--gold);background:rgba(255,215,0,0.04);margin-bottom:14px">
+    <div class="sec-title" style="color:var(--gold)">&#9888; Court Fill Assistant</div>
+    <div class="grid-4" style="margin-bottom:12px">
+      <div class="stat-card" style="border-bottom-color:var(--gold)"><div class="stat-val" id="fa-total">0</div><div class="stat-lbl">Total Players</div></div>
+      <div class="stat-card" style="border-bottom-color:var(--gold)"><div class="stat-val" id="fa-active-courts">0</div><div class="stat-lbl">Active Courts</div></div>
+      <div class="stat-card" style="border-bottom-color:var(--gold)"><div class="stat-val" id="fa-assigned">0</div><div class="stat-lbl">Players Assigned</div></div>
+      <div class="stat-card" style="border-bottom-color:var(--gold)"><div class="stat-val" id="fa-remaining" style="color:var(--gold)">0</div><div class="stat-lbl">Players Remaining</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.3);border-radius:var(--rs);padding:10px 14px;margin-bottom:12px">
+      <span style="font-size:16px">&#9888;</span>
+      <span style="font-size:13px;color:var(--gold);font-weight:600">Uneven Player Count Detected</span>
+    </div>
+    <div id="fill-suggestion-box"></div>
+  </div>
+
+  <button class="action-btn" id="btn-assign-all">
+    <span style="font-size:18px">&#9889;</span>
+    <div style="flex:1"><div class="action-btn-title">Fill All Courts</div><div class="action-btn-sub">Pull next players from queue into empty courts</div></div>
+    <span style="color:var(--red);font-size:18px">&#8594;</span>
+  </button>
+  <button class="action-btn challenge" id="btn-challenge">
+    <span style="font-size:18px">&#9876;</span>
+    <div style="flex:1"><div class="action-btn-title" style="color:var(--red2)">Challenge Court</div><div class="action-btn-sub">Manually pick 4 players for a specific court</div></div>
+    <span style="color:var(--red);font-size:18px">&#8594;</span>
+  </button>
+  <div class="sec-title">Live Courts</div>
+  <div id="courts-container" class="courts-grid-wrap"></div>
+  <div id="next-section" style="display:none">
+    <div class="sec-title" style="margin-top:16px">Next Up</div>
+    <div id="next-container"></div>
+  </div>
+  <div class="next-preview-panel" id="next5-panel" style="display:none;margin-top:16px">
+    <div class="next-preview-head">
+      <span style="font-size:14px">&#9654;</span>
+      <span class="next-preview-title">UPCOMING MATCHES</span>
+      <span style="margin-left:auto;font-size:10px;color:var(--gray);letter-spacing:1px">Next 5</span>
+    </div>
+    <div id="next5-list"></div>
+  </div>
+</div>
+
+<!-- QUEUE PAGE -->
+<div class="page" id="page-queue">
+  <div class="queue-card">
+    <div class="queue-head">
+      <span style="font-size:15px">&#128101;</span>
+      <span class="queue-head-title">Full Queue</span>
+      <span class="queue-total" id="queue-total">0</span>
+    </div>
+    <div id="full-queue-list"></div>
+  </div>
+</div>
+
+<!-- MATCH HISTORY PAGE -->
+<div class="page" id="page-history">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div class="sec-title" style="margin:0;flex:1">Match History (<span id="history-count">0</span>)</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" id="btn-export-csv">Export CSV</button>
+      <button class="btn btn-success" id="btn-export-pdf">Export PDF</button>
+    </div>
+  </div>
+  <div class="card" style="overflow-x:auto">
+    <table class="history-table" id="history-table">
+      <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Court</th><th>Team A</th><th>Team B</th><th>Score</th><th>Winner</th><th>Duration</th></tr></thead>
+      <tbody id="history-tbody"></tbody>
+    </table>
+    <div class="empty" id="history-empty">No matches played yet</div>
+  </div>
+</div>
+
+<!-- PLAYERS PAGE -->
+<div class="page" id="page-players">
+  <div class="sec-title">Player Profiles</div>
+  <div id="player-profile-view"><div class="grid-3" id="players-grid"></div></div>
+  <div id="profile-detail" style="display:none">
+    <button class="btn btn-ghost" id="btn-back-players" style="margin-bottom:12px">&#8592; Back</button>
+    <div id="profile-content"></div>
+  </div>
+</div>
+
+<!-- LEADERBOARD PAGE -->
+<div class="page" id="page-leaderboard">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div class="sec-title" style="margin:0;flex:1">Leaderboard</div>
+    <button class="btn btn-ghost" id="btn-export-lb">Export PDF</button>
+  </div>
+  <div class="card"><div id="leaderboard-list"></div></div>
+</div>
+
+<!-- ANALYTICS PAGE -->
+<div class="page" id="page-analytics">
+  <div class="sec-title">Analytics</div>
+  <div class="grid-2">
+    <div class="card"><div class="sec-title">Wins Per Player</div><div id="chart-wins"></div></div>
+    <div class="card"><div class="sec-title">Games Per Player</div><div id="chart-games"></div></div>
+  </div>
+  <div class="grid-2" style="margin-top:12px">
+    <div class="card"><div class="sec-title">Win Rate %</div><div id="chart-winrate"></div></div>
+    <div class="card"><div class="sec-title">Court Usage</div><div id="chart-courts"></div></div>
+  </div>
+</div>
+
+<!-- SESSION PAGE -->
+<div class="page" id="page-session">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div class="sec-title" style="margin:0;flex:1">Session Summary</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-success" id="btn-session-pdf">&#11015; PDF Report</button>
+      <button class="btn btn-danger" id="btn-end-session">End Session</button>
+    </div>
+  </div>
+  <div class="grid-3" id="session-stats-row" style="margin-bottom:12px"></div>
+  <div class="grid-2">
+    <div class="card"><div class="sec-title">Session Leaders</div><div id="session-leaders"></div></div>
+    <div class="card"><div class="sec-title">Past Sessions</div><div id="session-list"></div></div>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="page-admin">
+  <div class="admin-grid">
+    <div>
+      <div class="card">
+        <div class="sec-title">Add Player</div>
+        <div class="form-row"><label class="form-label">Name</label><input class="form-input" id="add-name" type="text" placeholder="Enter player name"></div>
+        <div class="form-row">
+          <label class="form-label">Skill Level</label>
+          <div class="skill-picker">
+            <button class="skill-opt" id="skill-beginner">&#129001; Beginner</button>
+            <button class="skill-opt active" id="skill-intermediate">&#129000; Intermediate</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="btn-add-player">Add Player</button>
+      </div>
+      <div class="card">
+        <div class="sec-title">Court Config</div>
+        <div class="form-row"><label class="form-label">Number of Courts</label><div class="court-picker" id="court-picker"></div></div>
+        <button class="btn btn-ghost btn-full" id="btn-assign-all-2" style="margin-top:8px">&#9889; Fill Courts</button>
+        <div style="height:1px;background:var(--border);margin:14px 0"></div>
+        <div style="font-size:11px;color:var(--gray);margin-bottom:8px;line-height:1.5">&#9888; The button below wipes <strong style="color:var(--red2)">all</strong> active courts, the queue, and match stats. Use only to start completely over.</div>
+        <button class="btn btn-danger btn-full" id="btn-reset">&#8635; Reset Entire Session</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="sec-title">Roster (<span id="roster-count">0</span>)</div>
+      <div id="roster-list" style="max-height:500px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- END SESSION CARD -->
+  <div class="card" style="margin-top:16px;border-color:var(--border-red);background:var(--red-t04)">
+    <div class="sec-title" style="color:var(--red2)">End Session</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.6">
+      Ends the current session, archives match history, and <strong style="color:var(--white)">removes all players</strong> from the roster. Courts are cleared and the app resets to a fresh blank state ready for the next session.
+    </p>
+    <button class="btn btn-full" id="btn-end-session-admin" style="background:var(--red);color:#fff;padding:14px;font-size:16px;letter-spacing:2px">
+      &#9646;&#9646; END SESSION &amp; CLEAR ALL PLAYERS
+    </button>
+  </div>
+</div>
+
+<!-- TV PAGE -->
+<div class="page" id="page-tv">
+  <div class="tv-wrap">
+    <!-- TV HEADER -->
+    <div class="tv-header">
+      <div class="tv-logo">INITIAL <span>D</span>INK</div>
+      <div id="tv-clock" class="tv-clock">00:00</div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div id="tv-date" style="font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--gray);letter-spacing:2px"></div>
+        <button class="btn btn-ghost" id="btn-exit-tv" style="font-size:11px;padding:5px 12px">Exit TV</button>
+      </div>
+    </div>
+    <!-- MAIN CONTENT: courts left, sidebar right -->
+    <div class="tv-main">
+      <!-- COURTS SECTION -->
+      <div class="tv-courts-section">
+        <div class="tv-section-title">&#9679; Live Courts</div>
+        <div id="tv-courts" class="tv-courts-grid"></div>
+      </div>
+      <!-- RIGHT SIDEBAR -->
+      <div class="tv-sidebar-right">
+        <!-- NEXT UP -->
+        <div class="tv-panel" style="margin-bottom:12px">
+          <div class="tv-panel-head">&#9650; Next Up</div>
+          <div class="tv-panel-body" id="tv-queue"></div>
+        </div>
+        <!-- LEADERBOARD -->
+        <div class="tv-panel" style="margin-bottom:12px">
+          <div class="tv-panel-head">&#127942; Leaderboard</div>
+          <div class="tv-panel-body" id="tv-lb"></div>
+        </div>
+        <!-- RECENT RESULTS -->
+        <div class="tv-panel">
+          <div class="tv-panel-head">Recent Results</div>
+          <div class="tv-panel-body" id="tv-recent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE MODAL -->
+<div class="modal-overlay hidden" id="score-modal">
+  <div class="modal">
+    <div class="modal-title" id="score-modal-title">Enter Score</div>
+    <div class="score-entry">
+      <div class="score-row">
+        <div class="score-team"><div class="score-lbl" id="sm-team-a-lbl">Team A</div><input class="score-input" id="sm-score-a" type="number" min="0" max="99" value="11"></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gray2)">—</div>
+        <div class="score-team"><div class="score-lbl" id="sm-team-b-lbl">Team B</div><input class="score-input" id="sm-score-b" type="number" min="0" max="99" value="0"></div>
+      </div>
+    </div>
+    <div class="win-row" style="margin-bottom:12px">
+      <button class="win-btn" id="sm-win-a" style="padding:14px;font-size:14px">&#10003; Team A Won</button>
+      <button class="win-btn" id="sm-win-b" style="padding:14px;font-size:14px">&#10003; Team B Won</button>
+    </div>
+    <button class="btn btn-ghost btn-full" id="sm-cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- MANUAL FILL MODAL -->
+<div class="modal-overlay hidden" id="fill-modal-overlay">
+  <div class="fill-modal">
+    <div class="modal-title" style="color:var(--gold)">&#9888; Add Fill Player</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:14px" id="fill-modal-sub">Select a player to fill the empty slot on this court.</p>
+    <div class="player-select-grid" id="fill-player-list" style="grid-template-columns:1fr"></div>
+    <button class="btn btn-ghost btn-full" id="fill-modal-cancel" style="margin-top:10px">Cancel</button>
+  </div>
+</div>
+
+<!-- CHALLENGE MODAL -->
+<div class="modal-overlay hidden" id="challenge-modal-overlay">
+  <div class="challenge-modal">
+    <div class="modal-title">&#9876; Challenge Court</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:14px">Build a separate Challenge List below, then pick or randomize 4 players from it. This list does not affect the regular queue.</p>
+
+    <!-- CHALLENGE LIST BUILDER — separate from main roster/queue -->
+    <div class="challenge-list-box">
+      <div class="challenge-list-head">
+        <span class="challenge-list-title">&#128203; Challenge List</span>
+        <span class="challenge-list-count" id="challenge-list-count">0</span>
+      </div>
+      <div class="form-row" style="margin-bottom:8px;position:relative">
+        <div style="display:flex;gap:6px">
+          <input class="form-input" id="challenge-list-add-input" type="text" placeholder="Type a player's name..." autocomplete="off" style="flex:1">
+          <button class="btn btn-ghost" id="btn-challenge-list-add" style="min-width:70px">+ Add</button>
+        </div>
+        <div id="challenge-list-suggestions" class="challenge-suggest-dropdown"></div>
+      </div>
+      <div id="challenge-list-members"></div>
+    </div>
+
+    <div class="form-row"><label class="form-label">Court</label><div id="challenge-court-picker" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn btn-ghost btn-full" id="btn-random-4">&#127922; Random 4 From Challenge List</button></div>
+    <div class="form-row">
+      <label class="form-label">Select 4 From Challenge List &nbsp;<span id="challenge-sel-count" style="color:var(--red2)">0 / 4 selected</span></label>
+      <div id="challenge-player-list" class="player-select-grid"></div>
+    </div>
+    <div class="challenge-teams">
+      <div class="challenge-team"><div class="challenge-team-lbl">Team A</div><div class="challenge-slot" id="ch-a1">Player 1</div><div class="challenge-slot" id="ch-a2">Player 2</div></div>
+      <div class="challenge-team"><div class="challenge-team-lbl">Team B</div><div class="challenge-slot" id="ch-b1">Player 3</div><div class="challenge-slot" id="ch-b2">Player 4</div></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary btn-full" id="btn-challenge-start">Start Challenge Match</button>
+      <button class="btn btn-ghost" id="btn-challenge-cancel" style="min-width:80px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- REPLACE PLAYER MODAL -->
+<div class="modal-overlay hidden" id="replace-modal">
+  <div class="replace-modal">
+    <div class="modal-title" id="replace-modal-title">Replace Player</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:10px">Select who is leaving, then pick their replacement from the queue.</p>
+    <div class="form-row">
+      <label class="form-label">Who is leaving?</label>
+      <div id="replace-leaving-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:4px"></div>
+    </div>
+    <div class="form-row" id="replace-incoming-wrap" style="display:none">
+      <label class="form-label">Replace with:</label>
+      <div class="replace-player-list" id="replace-incoming-list"></div>
+      <button class="btn btn-danger btn-full" id="replace-remove-entirely" style="margin-top:10px">&#10005; Remove This Player From Session Entirely</button>
+      <div class="sub-note" style="text-align:center;margin-top:4px">Use this if they're leaving for good (emergency, injury, etc.) instead of just sitting out</div>
+    </div>
+    <button class="btn btn-ghost btn-full" id="replace-cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- END GAME MODAL -->
+<div class="modal-overlay hidden" id="endgame-modal">
+  <div class="modal">
+    <div class="modal-title" id="eg-title">End Game</div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:14px">End this match without a score. Players go to the back of the queue.</p>
+    <div style="background:var(--bg3);border-radius:var(--rs);padding:12px;margin-bottom:14px">
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px">
+        <div style="text-align:center">
+          <div style="font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:6px">Team A</div>
+          <div id="eg-ta1" style="font-size:13px;font-weight:700;color:var(--white)">—</div>
+          <div id="eg-ta2" style="font-size:13px;font-weight:700;color:var(--white)">—</div>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gray2)">VS</div>
+        <div style="text-align:center">
+          <div style="font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:6px">Team B</div>
+          <div id="eg-tb1" style="font-size:13px;font-weight:700;color:var(--white)">—</div>
+          <div id="eg-tb2" style="font-size:13px;font-weight:700;color:var(--white)">—</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.2);border-radius:var(--rs);padding:10px 14px;margin-bottom:14px" id="eg-next-box">
+      <div style="font-size:10px;letter-spacing:2px;color:var(--blue);font-family:'Bebas Neue',sans-serif;margin-bottom:6px">NEXT UP ON THIS COURT</div>
+      <div id="eg-next-preview" style="font-size:13px;color:var(--white)">—</div>
+    </div>
+    <label style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:11px 14px;margin-bottom:10px;cursor:pointer">
+      <input type="checkbox" id="eg-no-refill" style="width:17px;height:17px;accent-color:var(--red);cursor:pointer;flex-shrink:0">
+      <span style="font-size:13px;color:var(--white)">Leave this court idle — don't queue next players here</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:11px 14px;margin-bottom:14px;cursor:pointer">
+      <input type="checkbox" id="eg-manual-pick" style="width:17px;height:17px;accent-color:var(--gold);cursor:pointer;flex-shrink:0">
+      <span style="font-size:13px;color:var(--white)">Manually pick who plays next on this court</span>
+    </label>
+    <div id="eg-manual-picker-box" style="display:none;background:var(--bg3);border:1px solid var(--gold);border-radius:var(--rs);padding:12px;margin-bottom:14px">
+      <div style="font-size:10px;letter-spacing:2px;color:var(--gold);font-family:'Bebas Neue',sans-serif;margin-bottom:8px" id="eg-manual-sel-count">SELECT 4 PLAYERS &mdash; 0 / 4</div>
+      <div id="eg-manual-player-list" class="player-select-grid" style="max-height:220px;overflow-y:auto"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-danger btn-full" id="eg-confirm" style="padding:13px;font-size:14px">&#9646;&#9646; End Game</button>
+      <button class="btn btn-ghost btn-full" id="eg-score-instead">&#9654; Enter Score Instead</button>
+      <button class="btn btn-ghost btn-full" id="eg-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

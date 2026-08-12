@@ -1,0 +1,713 @@
+/* INITIAL Dink — Styles
+   Edit this file to change all colours, sizes, and layout.
+   CSS variables are at the very top inside :root{...}
+*/
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--bg4:#222;
+  --border:#2a2a2a;--border-red:#5a0010;
+  --red:#e8001c;--red2:#ff1a33;--red-dim:rgba(232,0,28,0.12);
+  --red-t03:rgba(232,0,28,0.03);--red-t04:rgba(232,0,28,0.04);--red-t05:rgba(232,0,28,0.05);
+  --red-t06:rgba(232,0,28,0.06);--red-t07:rgba(232,0,28,0.07);--red-t09:rgba(232,0,28,0.09);
+  --red-t1:rgba(232,0,28,0.1);--red-t18:rgba(232,0,28,0.18);--red-t3:rgba(232,0,28,0.3);
+  --red-t35:rgba(232,0,28,0.35);--white-t04:rgba(255,255,255,0.04);
+  --white:#f0f0f0;--gray:#888;--gray2:#555;--gray3:#333;
+  --gold:#ffd700;--green:#00e676;--yellow:#ffea00;--blue:#4fc3f7;
+  --r:10px;--rs:6px;
+}
+/* ═══════════════════════════════════════════
+   LIGHT MODE — Navy Blue & White palette
+   Activated by adding class="light-mode" to <body>
+   ═══════════════════════════════════════════ */
+body.light-mode{
+  --bg:#f4f6fa;--bg2:#ffffff;--bg3:#eef1f7;--bg4:#e3e8f0;
+  --border:#d3dae6;--border-red:#1a3a6e;
+  --red:#0a2f6b;--red2:#1450a8;--red-dim:rgba(10,47,107,0.08);
+  --red-t03:rgba(10,47,107,0.03);--red-t04:rgba(10,47,107,0.04);--red-t05:rgba(10,47,107,0.05);
+  --red-t06:rgba(10,47,107,0.06);--red-t07:rgba(10,47,107,0.07);--red-t09:rgba(10,47,107,0.09);
+  --red-t1:rgba(10,47,107,0.1);--red-t18:rgba(10,47,107,0.14);--red-t3:rgba(10,47,107,0.3);
+  --red-t35:rgba(10,47,107,0.35);--white-t04:rgba(10,47,107,0.06);
+  --white:#0f1f3d;--gray:#5b6b85;--gray2:#8a96ab;--gray3:#cdd5e3;
+  --gold:#c9941f;--green:#0a8a4a;--yellow:#b8870a;--blue:#1450a8;
+}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;font-size:15px;transition:background .25s,color .25s}
+/* HEADER */
+header{background:var(--bg2);border-bottom:2px solid var(--border-red);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:200}
+.logo-text{display:flex;align-items:baseline;font-family:'Bebas Neue',sans-serif;font-style:italic;font-weight:900;line-height:1;letter-spacing:1px}
+.logo-initial{font-size:22px;color:var(--white)}
+.logo-d{font-size:36px;color:var(--red2);margin:0 1px}
+.logo-ink{font-size:22px;color:var(--white)}
+.hstats{display:flex;gap:1px;background:var(--border)}
+.hstat{background:var(--bg2);padding:6px 14px;text-align:center;min-width:60px}
+.hstat-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--white);display:block;line-height:1}
+.hstat-lbl{font-size:9px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:1px}
+.theme-toggle-btn{
+  margin-left:14px;padding:8px 14px;border-radius:20px;
+  border:1.5px solid var(--border-red);background:var(--red-dim);
+  color:var(--red2);font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.5px;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.theme-toggle-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+/* NAV */
+nav{background:var(--bg2);border-bottom:1px solid var(--border);display:flex;padding:0 16px;overflow-x:auto;position:sticky;top:64px;z-index:190}
+.nav-btn{padding:11px 13px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.15s;white-space:nowrap}
+.nav-btn:hover{color:var(--white)}
+.nav-btn.active{color:var(--red2);border-bottom-color:var(--red2)}
+/* PAGES */
+.page{display:none;padding:16px;max-width:1100px;margin:0 auto}
+.page.active{display:block}
+/* WATERMARK */
+.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-style:italic;font-size:22vw;color:var(--red-t09);pointer-events:none;z-index:0;user-select:none;white-space:nowrap;letter-spacing:4px;text-shadow:0 0 60px var(--red-t05)}
+.page{position:relative;z-index:1}
+.creator{position:fixed;bottom:10px;right:16px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.18);pointer-events:none;z-index:9999;user-select:none}
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center;border-bottom:2px solid var(--border-red)}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--white);line-height:1}
+.stat-lbl{font-size:10px;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:10px;margin-top:4px;display:flex;align-items:center;gap:10px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+/* ACTION BUTTON */
+.action-btn{width:100%;display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;margin-bottom:12px;cursor:pointer;transition:all 0.15s;text-align:left;font-family:'Rajdhani',sans-serif}
+.action-btn:hover{border-color:var(--red);background:var(--red-dim)}
+.action-btn.challenge{border-color:var(--border-red);background:var(--red-t04)}
+.action-btn.challenge:hover{background:var(--red-dim)}
+.action-btn-title{font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;text-transform:uppercase}
+.action-btn-sub{font-size:11px;color:var(--gray);margin-top:1px}
+/* COURT CARDS */
+.court-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px;position:relative}
+.court-card.live{border-color:var(--border-red)}
+.court-card.challenge-live{border-color:var(--red)}
+.live-bar{height:2px;background:var(--red)}
+.challenge-bar{height:2px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.court-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.court-label{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;color:var(--red2)}
+.live-dot{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--red2);letter-spacing:1px;text-transform:uppercase}
+.live-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red2);animation:blink 1s infinite}
+.challenge-tag{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--red);color:#fff;letter-spacing:1.5px;font-family:'Bebas Neue',sans-serif}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.idle-tag{font-size:11px;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+.court-body{padding:14px}
+.vs-grid{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:8px;margin-bottom:10px}
+.team{text-align:center}
+.team-lbl{font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:4px}
+.p-name{font-size:14px;font-weight:700;color:var(--white);padding:2px 0}
+.vs-text{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gray2);text-align:center}
+.timer{text-align:center;font-size:24px;font-weight:700;color:var(--yellow);letter-spacing:4px;margin-bottom:10px;font-family:'Bebas Neue',sans-serif}
+.win-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.win-btn{padding:10px;border-radius:var(--rs);border:1.5px solid var(--border);background:transparent;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.15s;color:var(--gray)}
+.win-btn:hover{background:rgba(0,230,118,0.08);border-color:#00a855;color:var(--green)}
+.assign-court-btn{width:100%;padding:10px;border-radius:var(--rs);border:1.5px dashed var(--border);background:transparent;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;color:var(--gray);cursor:pointer;transition:all 0.15s;margin-top:6px}
+.assign-court-btn:hover{border-color:var(--red);color:var(--red);background:var(--red-dim)}
+.empty-court{text-align:center;color:var(--gray);font-size:13px;padding:8px 0 4px}
+/* NEXT CARDS */
+.next-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:10px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:8px}
+.next-team{font-size:13px;font-weight:600;line-height:1.6;color:var(--white)}
+.next-team.right{text-align:right}
+.next-vs{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gray2)}
+/* SCORE ENTRY */
+.score-entry{background:var(--bg3);border-radius:var(--rs);padding:12px;margin-bottom:10px}
+.score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:8px}
+.score-team{text-align:center}
+.score-lbl{font-size:10px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.score-input{width:70px;padding:8px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--rs);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:28px;text-align:center;letter-spacing:2px}
+.score-input:focus{outline:none;border-color:var(--red)}
+/* QUEUE */
+.queue-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.queue-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.queue-head-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--white)}
+.queue-total{margin-left:auto;background:var(--bg4);padding:2px 10px;border-radius:20px;font-size:12px;color:var(--gray);font-weight:600}
+.q-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--white-t04)}
+.q-row:last-child{border-bottom:none}
+.q-pos-num{font-family:'Bebas Neue',sans-serif;font-size:20px;width:26px;text-align:center;flex-shrink:0;color:var(--gray2)}
+.q-pos-num.next{color:var(--red2)}
+.q-avatar{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gray);flex-shrink:0}
+.q-avatar.up-next{border-color:var(--red);color:var(--red2)}
+.q-info{flex:1;min-width:0}
+.q-name{font-size:14px;font-weight:700;color:var(--white)}
+.q-meta{font-size:11px;color:var(--gray);margin-top:1px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q-divider{padding:5px 14px;background:var(--bg3);border-bottom:1px solid var(--border);font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.q-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.playing-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--white-t04);background:var(--red-t03)}
+/* SKILL + STATUS TAGS */
+.skill-tag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.skill-tag.beginner{background:rgba(0,230,118,.1);color:var(--green)}
+.skill-tag.intermediate{background:rgba(255,234,0,.1);color:var(--yellow)}
+.skill-tag.advanced{background:var(--red-dim);color:var(--red2)}
+.status-tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.status-tag.won{background:rgba(255,215,0,.1);color:var(--gold)}
+.status-tag.lost{background:rgba(136,136,136,.1);color:var(--gray)}
+.status-tag.fresh{background:rgba(79,195,247,.1);color:var(--blue)}
+.status-tag.playing{background:var(--red-dim);color:var(--red2)}
+/* MATCH HISTORY TABLE */
+.history-table{width:100%;border-collapse:collapse;font-size:13px}
+.history-table th{padding:8px 10px;text-align:left;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gray);border-bottom:1px solid var(--border);font-weight:400;white-space:nowrap}
+.history-table td{padding:8px 10px;border-bottom:1px solid var(--white-t04);vertical-align:middle}
+.history-table tr:last-child td{border-bottom:none}
+.match-num{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--red2)}
+.score-badge{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--white)}
+.winner-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(0,230,118,.1);color:var(--green);letter-spacing:.5px;text-transform:uppercase}
+/* PLAYER PROFILES */
+.profile-avatar{width:56px;height:56px;border-radius:50%;background:var(--bg3);border:2px solid var(--border-red);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red2);flex-shrink:0}
+.profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pstat{background:var(--bg3);border-radius:var(--rs);padding:10px;text-align:center}
+.pstat-val{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--white);line-height:1}
+.pstat-lbl{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.mini-result{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;margin:2px}
+.mini-result.w{background:rgba(0,230,118,.1);color:var(--green)}
+.mini-result.l{background:var(--red-t1);color:var(--red2)}
+/* LEADERBOARD */
+.lb-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:background .1s}
+.lb-row:hover{background:rgba(255,255,255,.02);padding-left:6px;border-radius:var(--rs)}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{font-family:'Bebas Neue',sans-serif;font-size:20px;width:28px;text-align:center;flex-shrink:0}
+.rank-1{color:var(--gold)}.rank-2{color:#c0c0c0}.rank-3{color:#cd7f32}.rank-n{color:var(--gray2);font-size:14px}
+.lb-name{font-size:15px;font-weight:700;color:var(--white)}
+.lb-sub{font-size:11px;color:var(--gray);margin-top:2px;display:flex;align-items:center;gap:6px}
+.lb-stats{display:flex;gap:14px;flex-shrink:0}
+.lb-stat-val{font-size:15px;font-weight:700;display:block;line-height:1}
+.lb-stat-lbl{font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-top:1px;text-align:right}
+.bar-wrap{width:56px}
+.bar-bg{height:3px;background:var(--bg4);border-radius:2px;margin-top:6px}
+.bar-fill{height:100%;border-radius:2px;background:var(--red)}
+.streak-pos{color:var(--green);font-size:11px;font-weight:700}
+.streak-neg{color:var(--red2);font-size:11px;font-weight:700}
+/* ANALYTICS */
+.chart-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.chart-bar-label{font-size:12px;color:var(--white);width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.chart-bar-track{flex:1;height:18px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.chart-bar-fill{height:100%;background:var(--red);border-radius:3px;transition:width .4s}
+.chart-bar-val{font-size:12px;color:var(--gray);width:36px;text-align:right;flex-shrink:0;font-family:'Bebas Neue',sans-serif}
+/* SESSION */
+.report-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:14px;margin-bottom:8px}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.report-row:last-child{border-bottom:none}
+.report-key{font-size:12px;color:var(--gray)}
+.report-val{font-size:14px;font-weight:700;color:var(--white)}
+
+@media(max-width:900px){
+  .tv-sidebar-right{width:180px}
+  .tv-score-num{font-size:28px}
+}
+@media(max-width:700px){
+  .tv-main{flex-direction:column}
+  .tv-sidebar-right{width:100%}
+  .tv-courts-grid{grid-template-columns:1fr}
+}
+/* ADMIN */
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-label{display:block;font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px}
+.form-input{width:100%;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);color:var(--white);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:500;transition:border .15s}
+.form-input:focus{outline:none;border-color:var(--red)}
+.form-input::placeholder{color:var(--gray2)}
+.skill-picker{display:flex;gap:6px}
+.skill-opt{flex:1;padding:8px 6px;border:1px solid var(--border);border-radius:var(--rs);background:transparent;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--gray);text-align:center}
+.skill-opt:hover{border-color:var(--gray)}
+.skill-opt.active{border-color:var(--red);background:var(--red-dim);color:var(--white)}
+.btn{padding:10px 16px;border-radius:var(--rs);border:none;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red2)}
+.btn-ghost{background:transparent;color:var(--gray);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--white);color:var(--white)}
+.btn-danger{background:transparent;color:var(--red2);border:1px solid var(--border-red)}
+.btn-danger:hover{background:var(--red-dim)}
+.btn-success{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.25)}
+.btn-success:hover{background:rgba(0,230,118,.22)}
+.btn-full{width:100%}
+.court-picker{display:flex;gap:6px;flex-wrap:wrap}
+.court-opt{width:42px;height:42px;border:1px solid var(--border);border-radius:var(--rs);background:transparent;font-family:'Bebas Neue',sans-serif;font-size:17px;cursor:pointer;transition:all .15s;color:var(--gray);display:flex;align-items:center;justify-content:center}
+.court-opt.active{border-color:var(--red);background:var(--red-dim);color:var(--red2)}
+.roster-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer}
+.roster-row:hover{background:rgba(255,255,255,.02)}
+.roster-row:last-child{border-bottom:none}
+.roster-name{flex:1;font-size:14px;font-weight:600;color:var(--white)}
+.roster-stats{font-size:11px;color:var(--gray)}
+.remove-btn{background:none;border:none;color:var(--gray2);cursor:pointer;font-size:18px;padding:2px 6px;border-radius:4px;line-height:1;transition:all .15s}
+.remove-btn:hover{color:var(--red2);background:var(--red-dim)}
+.form-row{margin-bottom:12px}
+/* CHALLENGE COURT */
+.challenge-modal{background:var(--bg2);border:1px solid var(--red);border-radius:var(--r);padding:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.player-select-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.player-select-btn{padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rs);background:transparent;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--gray);text-align:left;display:flex;align-items:center;gap:8px}
+.player-select-btn:hover{border-color:var(--gray);color:var(--white)}
+.player-select-btn.selected{border-color:var(--red);background:var(--red-dim);color:var(--white)}
+.sel-check{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px}
+.player-select-btn.selected .sel-check{background:var(--red);border-color:var(--red);color:#fff}
+.challenge-teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.challenge-team{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:12px}
+.challenge-team-lbl{font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:8px;font-family:'Bebas Neue',sans-serif}
+.challenge-slot{padding:7px 10px;border-radius:4px;background:var(--bg4);border:1px dashed var(--border);font-size:13px;font-weight:600;color:var(--gray);margin-bottom:4px;min-height:34px;display:flex;align-items:center}
+.challenge-slot.filled{border-style:solid;border-color:var(--border-red);color:var(--white);background:var(--red-t06)}
+
+/* ── CHALLENGE LIST BUILDER (separate roster, distinct from main queue) ── */
+.challenge-list-box{background:var(--bg3);border:1px solid var(--gold);border-radius:var(--rs);padding:14px;margin-bottom:16px}
+.challenge-list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.challenge-list-title{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;color:var(--gold)}
+.challenge-list-count{background:var(--bg4);padding:2px 10px;border-radius:20px;font-size:12px;color:var(--gray);font-weight:600}
+.challenge-list-members{display:flex;flex-direction:column;gap:5px;max-height:160px;overflow-y:auto}
+.challenge-list-member{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--rs)}
+.challenge-list-member-name{flex:1;font-size:13px;font-weight:600;color:var(--white)}
+.challenge-list-remove{background:none;border:none;color:var(--gray2);cursor:pointer;font-size:16px;padding:0 4px;line-height:1;transition:color .15s}
+.challenge-list-remove:hover{color:var(--red2)}
+.challenge-list-empty{text-align:center;padding:14px;color:var(--gray);font-size:12px;font-style:italic}
+.challenge-suggest-dropdown{position:absolute;top:100%;left:0;right:74px;background:var(--bg2);border:1px solid var(--gold);border-radius:var(--rs);margin-top:4px;max-height:180px;overflow-y:auto;z-index:50;display:none}
+.challenge-suggest-dropdown.show{display:block}
+.challenge-suggest-item{padding:9px 12px;font-size:13px;color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.04)}
+.challenge-suggest-item:last-child{border-bottom:none}
+.challenge-suggest-item:hover,.challenge-suggest-item.highlighted{background:var(--gold);color:#000}
+.challenge-suggest-empty{padding:10px 12px;font-size:12px;color:var(--gray);font-style:italic}
+.guest-badge{font-size:8px;font-weight:700;padding:2px 6px;border-radius:20px;background:rgba(255,215,0,.12);color:var(--gold);letter-spacing:.5px;text-transform:uppercase;margin-left:4px}
+.challenge-suggest-newguest{color:var(--gold);font-weight:600;border-top:1px solid rgba(255,215,0,.2)}
+.challenge-suggest-newguest:hover{background:var(--gold);color:#000}
+
+/* MODAL */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.hidden{display:none}
+.modal{background:var(--bg2);border:1px solid var(--border-red);border-radius:var(--r);padding:22px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--white);margin-bottom:14px}
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1px solid var(--border-red);border-radius:var(--r);padding:12px 18px;font-size:13px;font-weight:600;color:var(--white);transform:translateY(60px);opacity:0;transition:all .25s;z-index:1000}
+.toast.show{transform:translateY(0);opacity:1}
+.empty{text-align:center;padding:20px;color:var(--gray);font-size:13px;font-style:italic}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border-red);border-radius:2px}
+
+/* REPLACE PLAYER */
+.replace-modal{background:var(--bg2);border:1px solid var(--red);border-radius:var(--r);padding:20px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto}
+.replace-player-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;margin-bottom:12px}
+.replace-player-btn{padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rs);background:transparent;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:var(--gray);text-align:left;transition:all .15s;display:flex;align-items:center;gap:8px}
+.replace-player-btn:hover{border-color:var(--red);color:var(--white);background:var(--red-dim)}
+.sub-note{font-size:9px;color:var(--gray2);letter-spacing:.5px;margin-top:2px;font-style:italic}
+/* END GAME */
+.end-game-btn{width:100%;padding:11px;border-radius:var(--rs);border:1.5px solid var(--border-red);background:var(--red-t07);font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;color:var(--red2);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+.end-game-btn:hover{background:var(--red-t18);border-color:var(--red2);color:#fff}
+.score-btn{width:100%;padding:10px;border-radius:var(--rs);border:1.5px solid var(--border);background:transparent;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .15s;color:var(--gray);display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px}
+.score-btn:hover{background:rgba(0,230,118,.08);border-color:#00a855;color:var(--green)}
+.replace-btn{width:100%;padding:9px;border-radius:var(--rs);border:1.5px solid var(--gray3);background:transparent;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .15s;color:var(--gray2);display:flex;align-items:center;justify-content:center;gap:6px}
+.replace-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(79,195,247,.07)}
+/* NEXT MATCH PREVIEW PANEL (5 matches) */
+.next-preview-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.next-preview-head{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.next-preview-title{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;color:var(--white)}
+.npm-row{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.04)}
+.npm-row:last-child{border-bottom:none}
+.npm-num{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--red2);width:20px;text-align:center;flex-shrink:0}
+.npm-team{font-size:12px;font-weight:600;color:var(--white)}
+.npm-vs{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gray2);text-align:center;padding:0 4px}
+
+/* ═══════════════════════════════════════════════════
+   PICKLEBALL COURT VISUALIZATION — EXACT LAYOUT
+   ═══════════════════════════════════════════════════ */
+
+/* Outer wrapper: one court per row, full width */
+.courts-grid-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:20px;margin-bottom:20px}
+
+/* Main court card */
+.court-visual-card{
+  background:var(--bg2);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.court-visual-card.live{border-color:var(--border-red)}
+.court-visual-card.challenge-live{border-color:var(--gold)}
+
+/* ── HEADER ROW ── */
+.cv-header{
+  display:flex;align-items:center;
+  padding:14px 20px;
+  background:var(--bg3);
+  border-bottom:1px solid var(--border);
+  gap:16px;
+}
+.cv-court-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:3px;
+  color:var(--red2);flex:1;
+}
+.cv-badges{display:flex;align-items:center;gap:14px}
+.cv-live-badge{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:700;
+  color:var(--red2);letter-spacing:2px;text-transform:uppercase;
+}
+.cv-live-badge::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--red2);animation:blink 1s infinite;
+}
+.cv-timer-badge{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;color:var(--red2);letter-spacing:4px;
+}
+.cv-idle-badge{font-size:13px;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+.cv-challenge-badge{
+  font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;
+  background:var(--gold);color:#000;letter-spacing:1.5px;
+  font-family:'Bebas Neue',sans-serif;
+}
+
+/* ── BODY ROW: court + sidebar ── */
+.cv-body{display:flex;gap:0;align-items:stretch}
+
+/* ── COURT SURFACE ── */
+.cv-court-outer{background:#fff;border-radius:4px;overflow:hidden;margin:12px auto;max-width:100%;width:100%;aspect-ratio:2/1;}
+
+.cv-court-inner{position:relative;width:100%}
+
+/* All line elements inside the court */
+.cv-line{position:absolute;background:var(--red)}
+/* horizontal lines */
+.cv-line-h{left:0;right:0;height:2px}
+/* vertical lines */
+.cv-line-v{top:0;bottom:0;width:2px}
+/* dashed kitchen lines */
+.cv-line-dashed{
+  position:absolute;left:0;right:0;height:0;
+  border-top:2px dashed var(--red);
+}
+
+/* NET */
+.cv-net{
+  position:absolute;
+  left:50%;top:-8px;bottom:-8px;
+  transform:translateX(-50%);
+  width:6px;
+  background:linear-gradient(180deg,#555 0%,#888 10%,#444 15%,#888 85%,#444 90%,#555 100%);
+  border-radius:3px;
+  z-index:10;
+  box-shadow:0 0 4px rgba(0,0,0,.5);
+}
+.cv-net::before,.cv-net::after{
+  content:'';position:absolute;
+  left:50%;transform:translateX(-50%);
+  width:10px;height:10px;
+  border-radius:50%;
+  background:#333;
+  border:2px solid #555;
+}
+.cv-net::before{top:-4px}
+.cv-net::after{bottom:-4px}
+
+/* NVZ label */
+.cv-nvz-label{
+  position:absolute;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--red-t35);
+  font-family:'Bebas Neue',sans-serif;
+  transform:rotate(-90deg);
+  transform-origin:center center;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+/* ── PLAYER POSITION ── */
+.cv-player-pos{
+  position:absolute;
+  display:flex;flex-direction:column;align-items:center;
+  transform:translate(-50%,-50%);
+  z-index:20;
+}
+.cv-player-circle{
+  width:40px;height:40px;border-radius:50%;
+  background:#1a1a1a;
+  border:2.5px solid var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;color:var(--white);letter-spacing:1px;
+  box-shadow:0 2px 8px rgba(0,0,0,.4);
+  flex-shrink:0;
+}
+.cv-player-card{
+  margin-top:5px;
+  background:#fff;
+  border-radius:6px;
+  padding:5px 10px;
+  text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+  min-width:80px;
+  max-width:110px;
+}
+.cv-player-card-name{
+  font-family:'Rajdhani',sans-serif;
+  font-size:12px;font-weight:700;
+  color:#111;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.cv-player-card-team{
+  font-family:'Rajdhani',sans-serif;
+  font-size:9px;font-weight:700;
+  color:var(--red);letter-spacing:1.5px;text-transform:uppercase;
+  margin-top:1px;
+}
+
+/* Flash animations */
+@keyframes winGlow{0%{box-shadow:0 0 0 0 rgba(0,230,118,.8)}100%{box-shadow:0 0 20px 8px rgba(0,230,118,0)}}
+@keyframes loseGlow{0%{box-shadow:0 0 0 0 var(--red)}100%{box-shadow:0 0 20px 8px rgba(232,0,28,0)}}
+.cv-player-circle.winning{border-color:var(--green)!important;animation:winGlow .6s ease 3}
+.cv-player-circle.losing{border-color:var(--red2)!important;animation:loseGlow .4s ease 3}
+
+/* ── SIDEBAR ── */
+.cv-sidebar{
+  width:160px;flex-shrink:0;
+  border-left:1px solid var(--border);
+  padding:16px 14px;
+  display:flex;flex-direction:column;gap:16px;
+  background:var(--bg3);
+}
+.cv-sidebar-section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:14px;letter-spacing:2px;color:var(--red2);
+  margin-bottom:8px;
+}
+.cv-sidebar-divider{height:1px;background:var(--border);margin:0}
+.cv-next-row{
+  display:flex;align-items:center;gap:7px;
+  padding:4px 0;
+  border-bottom:1px solid var(--white-t04);
+}
+.cv-next-row:last-of-type{border-bottom:none}
+.cv-next-pos{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:16px;color:var(--red2);width:16px;flex-shrink:0;
+}
+.cv-next-name{font-size:12px;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-waiting-count{font-size:11px;color:var(--gray);margin-top:6px;letter-spacing:.5px}
+.cv-sidebar-empty{font-size:12px;color:var(--gray);font-style:italic}
+
+/* ── WIN BUTTONS ROW ── */
+.cv-win-row{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  border-top:1px solid var(--border);
+}
+.cv-win-btn{
+  padding:16px 12px;
+  border:none;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:2px;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--red);color:#fff;
+}
+.cv-win-btn:hover{background:var(--red2);transform:none;filter:brightness(1.1)}
+.cv-win-btn.team-a{border-right:none}
+.cv-win-btn.team-b{border-left:none}
+.cv-win-btn-check{font-size:16px}
+.cv-match-time-center{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 16px;background:var(--bg3);border-left:1px solid var(--border);border-right:1px solid var(--border);
+  min-width:110px;
+}
+.cv-match-time-label{font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:2px}
+.cv-match-time-val{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--red2);letter-spacing:4px}
+
+/* ── FOOTER INFO ── */
+.cv-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 16px;
+  border-top:1px solid var(--border);
+  background:var(--bg3);
+  font-size:11px;color:var(--gray);
+  flex-wrap:wrap;gap:6px;
+}
+.cv-footer-legend{display:flex;align-items:center;gap:12px}
+.cv-legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--gray)}
+.cv-legend-dot{font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--red2)}
+
+
+/* ── LIVE SCOREBOARD ── */
+.cv-scoreboard{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:0;
+  background:var(--bg3);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:0;
+}
+.cv-score-side{
+  display:flex;flex-direction:column;align-items:center;
+  padding:12px 16px;gap:4px;
+}
+.cv-score-team-lbl{
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gray);
+  font-family:'Rajdhani',sans-serif;
+}
+.cv-score-players{
+  font-size:11px;font-weight:600;color:var(--gray);
+  text-align:center;line-height:1.4;
+}
+.cv-score-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:56px;line-height:1;
+  color:var(--white);letter-spacing:2px;
+}
+.cv-score-num.leading{color:var(--green)}
+.cv-score-num.trailing{color:var(--red2)}
+.cv-score-btns{display:flex;gap:6px;margin-top:4px}
+.cv-score-inc{
+  width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--border);background:transparent;
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+  color:var(--white);cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.cv-score-inc:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cv-score-dec{
+  width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--border);background:transparent;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;
+  color:var(--gray2);cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.cv-score-dec:hover{background:var(--gray3);border-color:var(--gray);color:var(--white)}
+.cv-score-divider{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:0 12px;
+}
+.cv-score-dash{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;
+  color:var(--gray2);line-height:1;
+}
+.cv-score-matchtime{
+  font-family:'Bebas Neue',sans-serif;font-size:13px;
+  color:var(--yellow);letter-spacing:2px;
+}
+.cv-score-label{
+  font-size:8px;letter-spacing:2px;color:var(--gray);
+  text-transform:uppercase;font-family:'Rajdhani',sans-serif;
+  margin-top:2px;
+}
+
+/* ── ACTION ROW (end/sub) ── */
+.cv-action-row{
+  display:flex;gap:8px;padding:8px 14px;
+  border-top:1px solid var(--border);background:var(--bg3);
+}
+.cv-action-btn{
+  flex:1;padding:7px 6px;border-radius:6px;
+  border:1px solid var(--border);background:transparent;
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.8px;text-transform:uppercase;cursor:pointer;
+  transition:all .15s;color:var(--gray);text-align:center;
+}
+.cv-action-btn.end{border-color:var(--border-red);color:var(--red2)}
+.cv-action-btn.end:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.cv-action-btn.sub:hover{background:rgba(79,195,247,.08);border-color:var(--blue);color:var(--blue)}
+
+/* ── IDLE COURT ── */
+.cv-idle-body{padding:30px 20px;text-align:center;color:var(--gray);font-size:14px}
+.cv-idle-assign{
+  margin-top:14px;width:100%;padding:12px;
+  border-radius:6px;border:1.5px dashed #333;
+  background:transparent;font-family:'Rajdhani',sans-serif;
+  font-size:14px;font-weight:600;letter-spacing:1px;
+  color:var(--gray);cursor:pointer;transition:all .15s;
+}
+.cv-idle-assign:hover{border-color:var(--red);color:var(--red);background:var(--red-dim)}
+
+/* ── LEGEND LINE ── */
+.cv-legend-line{font-size:11px;color:var(--gray)}
+.cv-legend-line b{color:var(--red2)}
+
+@media(max-width:700px){
+  .cv-sidebar{display:none}
+  .cv-win-btn{font-size:14px;padding:13px 8px}
+  .cv-match-time-center{min-width:80px;padding:8px}
+  .cv-match-time-val{font-size:20px}
+}
+
+/* ── COURT FILL ASSISTANT ── */
+.fill-suggest-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:12px 14px;margin-bottom:8px}
+.fill-suggest-lbl{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-family:'Bebas Neue',sans-serif;margin-bottom:8px}
+.fill-suggest-name{font-size:16px;font-weight:700;color:var(--white);margin-bottom:2px}
+.fill-suggest-reason{font-size:12px;color:var(--gray);margin-bottom:10px}
+.fill-suggest-actions{display:flex;gap:8px}
+.fill-court-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.fill-court-row:last-child{border-bottom:none}
+.fill-court-badge{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--gold);min-width:60px}
+.fill-court-info{flex:1;font-size:12px;color:var(--gray)}
+.fill-pick-btn{padding:6px 12px;border-radius:var(--rs);border:1px solid var(--gold);background:rgba(255,215,0,0.08);color:var(--gold);font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.fill-pick-btn:hover{background:var(--gold);color:#000}
+
+/* Incomplete court — yellow border + warning */
+.court-visual-card.incomplete{border-color:var(--gold)}
+.cv-incomplete-banner{display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(255,215,0,0.08);border-bottom:1px solid rgba(255,215,0,0.25);font-size:12px;color:var(--gold);font-weight:600}
+
+/* Flex / Sub badges */
+.flex-badge{font-size:8px;font-weight:700;padding:2px 6px;border-radius:20px;background:rgba(79,195,247,.12);color:var(--blue);letter-spacing:.5px;text-transform:uppercase;margin-left:4px}
+.sub-badge{font-size:8px;font-weight:700;padding:2px 6px;border-radius:20px;background:rgba(179,157,219,.15);color:#b39ddb;letter-spacing:.5px;text-transform:uppercase;margin-left:4px}
+
+/* Manual fill modal */
+.fill-modal{background:var(--bg2);border:1px solid var(--gold);border-radius:var(--r);padding:20px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto}
+
+@media(max-width:600px){.grid-2,.grid-3,.grid-4,.admin-grid{grid-template-columns:1fr 1fr}.page{padding:10px}header{padding:0 12px}nav{padding:0 8px}.tv-grid{grid-template-columns:1fr}.theme-toggle-btn{padding:6px 10px;font-size:10px;margin-left:8px}.hstat{padding:6px 8px;min-width:44px}}
+
+/* ═══════════════════════════════════════════
+   TV MODE
+   ═══════════════════════════════════════════ */
+body.tv-mode header,body.tv-mode nav{display:none}
+body.tv-mode .page{max-width:100%;padding:0}
+body.tv-mode #page-tv{display:block!important}
+body.tv-mode .watermark,body.tv-mode .creator{display:none}
+.tv-wrap{background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+.tv-header{background:var(--bg2);border-bottom:2px solid var(--red);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tv-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;font-style:italic;letter-spacing:3px;color:var(--white)}
+.tv-logo span{color:var(--red2)}
+.tv-clock{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--red2);letter-spacing:5px}
+.tv-main{display:flex;gap:12px;padding:12px;flex:1;min-height:0}
+.tv-courts-section{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.tv-section-title{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.tv-section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.tv-courts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.tv-court-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;overflow:hidden}
+.tv-court-card.live{border-color:var(--border-red)}
+.tv-court-card.idle{opacity:.5}
+.tv-court-hdr{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.tv-court-num{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;color:var(--red2)}
+.tv-court-badges{display:flex;align-items:center;gap:8px}
+.tv-live-dot{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--red2);letter-spacing:1px;text-transform:uppercase}
+.tv-live-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red2);animation:blink 1s infinite}
+.tv-court-timer{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--yellow);letter-spacing:2px}
+.tv-idle-lbl{font-size:10px;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+.tv-court-body-row{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;gap:0;padding:10px 10px 8px;background:var(--bg2)}
+.tv-mini-court-wrap{background:#fff;border-radius:4px;overflow:hidden;border:2px solid var(--red);flex-shrink:0}
+.tv-team-panel{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0 8px}
+.tv-team-label{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--gray);text-transform:uppercase;font-family:'Rajdhani',sans-serif}
+.tv-player-names{text-align:center}
+.tv-player-name{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--white);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.tv-big-score{font-family:'Bebas Neue',sans-serif;font-size:54px;line-height:1;color:var(--white);letter-spacing:2px}
+.tv-big-score.lead{color:var(--green)}
+.tv-big-score.trail{color:var(--red2)}
+.tv-court-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 12px;background:var(--bg3);border-top:1px solid var(--border)}
+.tv-court-footer-timer{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--yellow);letter-spacing:3px}
+.tv-idle-court{text-align:center;color:var(--gray);font-size:12px;font-style:italic;padding:0 8px}
+.tv-sidebar-right{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.tv-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.tv-panel-head{padding:7px 12px;background:var(--bg3);border-bottom:1px solid var(--border);font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gray);text-transform:uppercase}
+.tv-panel-body{padding:8px 12px}
+.tv-nextup-box{background:var(--red-dim);border:1px solid var(--border-red);border-radius:var(--rs);padding:8px 10px;margin-bottom:8px}
+.tv-nextup-lbl{font-size:8px;letter-spacing:2px;color:var(--red2);text-transform:uppercase;font-family:'Bebas Neue',sans-serif;margin-bottom:5px}
+.tv-nextup-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+.tv-nextup-team{font-size:11px;font-weight:600;color:var(--white);line-height:1.5}
+.tv-nextup-sep{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gray2)}
+.tv-q-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--white-t04)}
+.tv-q-row:last-child{border-bottom:none}
+.tv-q-pos{font-family:'Bebas Neue',sans-serif;font-size:15px;width:18px;color:var(--red2);flex-shrink:0}
+.tv-q-name{font-size:12px;font-weight:600;color:var(--white);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-lb-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--white-t04)}
+.tv-lb-row:last-child{border-bottom:none}
+.tv-lb-rank{font-family:'Bebas Neue',sans-serif;font-size:14px;width:18px;color:var(--gold);flex-shrink:0}
+.tv-lb-name{font-size:12px;font-weight:600;flex:1;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-lb-stat{font-size:11px;color:var(--gray);flex-shrink:0}
+.tv-result-row{padding:6px 0;border-bottom:1px solid var(--white-t04)}
+.tv-result-row:last-child{border-bottom:none}
+.tv-result-court{font-size:9px;color:var(--red2);font-family:'Bebas Neue',sans-serif;letter-spacing:1px;margin-bottom:2px}
+.tv-result-text{font-size:11px;font-weight:600;color:var(--white);line-height:1.4}
+.tv-result-score{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--yellow);letter-spacing:2px;margin-top:1px}
+@media(max-width:900px){.tv-sidebar-right{width:180px}.tv-big-score{font-size:40px}}
+@media(max-width:700px){.tv-main{flex-direction:column}.tv-sidebar-right{width:100%}.tv-courts-grid{grid-template-columns:1fr}}
